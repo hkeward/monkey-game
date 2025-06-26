@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banana Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #2c3e50;
+            font-family: Arial, sans-serif;
+            gap: 20px;
+        }
+        #game-container {
+            border: 2px solid #34495e;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        #controls {
+            background-color: #34495e;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            color: white;
+            min-width: 200px;
+        }
+        #controls h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        #controls label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        #controls input[type="radio"] {
+            margin-right: 8px;
+        }
+        #controls fieldset {
+            border: 1px solid #7f8c8d;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        #controls legend {
+            padding: 0 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container"></div>
+    <div id="controls">
+        <h3>Game Controls</h3>
+        <fieldset>
+            <legend>Collision Strategy</legend>
+            <label>
+                <input type="radio" name="strategy" value="tryagain" checked>
+                Try Again (new path)
+            </label>
+            <label>
+                <input type="radio" name="strategy" value="eat">
+                Eat Banana (5s)
+            </label>
+        </fieldset>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.x/dist/pixi.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

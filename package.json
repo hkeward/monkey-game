@@ -1,0 +1,17 @@
+{
+  "name": "banana-game",
+  "version": "1.0.0",
+  "description": "A simple 2D WebGL game using Pixi.js",
+  "main": "game.js",
+  "scripts": {
+    "start": "npx http-server -p 8000",
+    "dev": "npx http-server -p 8000"
+  },
+  "keywords": ["game", "pixi", "webgl"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "dependencies": {}
+}
