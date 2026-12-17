@@ -343,7 +343,16 @@ PIXI.Assets.load([...MONKEY_FRAMES.walk, ...MONKEY_FRAMES.eat, MONKEY_FRAMES.idl
         MONKEY_TEXTURES.idle = textures[MONKEY_FRAMES.idle];
         button.interactive = true;
     })
-    .catch((error) => console.error('Could not load the monkey images:', error));
+    .catch((error) => {
+        // Show the failure on screen, or the button just looks broken.
+        buttonText.text = 'Images failed';
+        buttonText.x = button.x + 75 - buttonText.width / 2;
+        console.error(
+            'Could not load the monkey images. Serve the game with `npm start`; ' +
+            'browsers block image loading from file:// pages.',
+            error,
+        );
+    });
 
 button.on('pointerdown', () => {
     // Create a new monkey
