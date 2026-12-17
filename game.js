@@ -157,8 +157,18 @@ class Monkey {
         }
         
         if (this.state === 'eating') {
+            // Another monkey sharing this banana finished it and removed it,
+            // so there is nothing left to eat: walk on.
+            if (this.collidedBanana && !this.bananas.includes(this.collidedBanana)) {
+                this.collidedBanana = null;
+                this.state = 'moving';
+                this.eatTimer = 0;
+                this.setAnimation('walk');
+                return false;
+            }
+
             this.eatTimer += delta / 60;
-            
+
             // Shrink the banana gradually
             if (this.collidedBanana) {
                 const shrinkRate = this.collidedBanana.originalSize / 5; // Shrink to zero over 5 seconds
