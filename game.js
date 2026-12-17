@@ -29,7 +29,7 @@ class Monkey {
         this.endX = 0;
         this.endY = 0;
         this.moveProgress = 0;
-        this.moveSpeed = 0.02;
+        this.moveSpeed = 0.008;
         
         this.bananaDropped = false;
         this.bananaDropProgress = 0;
